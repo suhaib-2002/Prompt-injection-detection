@@ -4,9 +4,7 @@ __pycache__/
 quick_run/
 models/
 .gradio/
-# The proposal asks for attack sets and checkpoints to be shared: add them deliberately
-# (git add -f), or use Git LFS for the model files.
-data/processed/
+# Model checkpoints (3.1 GB) are too large for git: use Git LFS or a release to share them.
 # Per-row predictions (157 MB): regenerate with python -m pidetect.evaluation.predict
 results/predictions/
 # Office lock files
