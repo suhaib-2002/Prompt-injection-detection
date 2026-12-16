@@ -10,7 +10,7 @@ protobuf
 numpy
 pandas
 scipy
-scikit-learn>=1.5
+scikit-learn==1.7.2   # the saved .joblib models load reliably only with the version that trained them
 joblib
 rapidfuzz            # near-duplicate removal
 langdetect           # language tagging

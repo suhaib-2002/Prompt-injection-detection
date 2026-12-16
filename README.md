@@ -15,6 +15,26 @@ pip install torch --index-url https://download.pytorch.org/whl/cu128   # GPU bui
 pip install -r requirements.txt
 ```
 
+## Running the demo on a laptop without a GPU
+
+Training needs a GPU, but the demo, dashboard and report do not. The trained models are too large for git, so the
+models the demo uses (seed 0, about 500 MB) are shared as `demo_models.zip` on the repository's Releases page.
+
+```bash
+git clone https://github.com/suhaib-2002/Prompt-injection-detection.git
+cd Prompt-injection-detection
+python -m venv .venv
+.venv\Scripts\activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU build, much smaller download
+pip install -r requirements.txt
+# download demo_models.zip from Releases, put it in the repository root, then:
+python -c "import zipfile; zipfile.ZipFile('demo_models.zip').extractall('.')"
+python -m pidetect.demo              # opens http://127.0.0.1:7860
+```
+
+Open `dashboard/index.html` and `report/report.pdf` directly, no setup needed. Do the install at home: it downloads
+about 1 GB and should not depend on the classroom network. After that the demo runs offline.
+
 ## Running
 
 Run every command from the repository root.

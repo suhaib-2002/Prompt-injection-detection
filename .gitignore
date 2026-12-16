@@ -9,3 +9,5 @@ models/
 results/predictions/
 # Office lock files
 ~$*
+# Demo model bundle: share through a GitHub Release, not git
+demo_models.zip
