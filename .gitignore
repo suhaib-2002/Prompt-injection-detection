@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+quick_run/
+models/
+.gradio/
+# The proposal asks for attack sets and checkpoints to be shared: add them deliberately
+# (git add -f), or use Git LFS for the model files.
+data/processed/
+# Per-row predictions (157 MB): regenerate with python -m pidetect.evaluation.predict
+results/predictions/
+# Office lock files
+~$*

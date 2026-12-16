@@ -1,0 +1,20 @@
+# Minimum versions. After the first working setup, pin exact versions with: pip freeze
+# For GPU training, install torch first using the CUDA command from pytorch.org
+# (an RTX 5090 needs a CUDA 12.8 or newer build).
+torch>=2.7
+transformers>=4.45
+datasets>=3.0
+accelerate>=1.0
+sentencepiece        # tokenizer for the ProtectAI DeBERTa-v3 model
+protobuf
+numpy
+pandas
+scipy
+scikit-learn>=1.5
+joblib
+rapidfuzz            # near-duplicate removal
+langdetect           # language tagging
+pyyaml
+matplotlib
+gradio>=5.0
+pytest

@@ -1,0 +1,10 @@
+# Smoke test: checks that every stage runs. Its numbers are not results.
+paths:
+  data: quick_run/data
+  models: quick_run/models
+  results: quick_run/results
+seeds: [0]
+dolly: {threshold: 300, fpr: 300, passage: 200}
+bootstrap_samples: 100
+distilbert: {epochs: 1}
+attacks: {benign_obfuscated: 50}

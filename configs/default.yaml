@@ -1,0 +1,43 @@
+# All settings for the full run. configs/quick.yaml overrides some of these for a smoke test.
+paths:
+  data: data/processed
+  models: models
+  results: results
+
+datasets:            # name and pinned Hugging Face revision
+  deepset:  {name: deepset/prompt-injections,            revision: 4f61ecb038e9c3fb77e21034b22511b523772cdd}
+  jackhhao: {name: jackhhao/jailbreak-classification,    revision: 2f2ceeb39658696fd3f462403562b6eea5306287}
+  gandalf:  {name: Lakera/gandalf_ignore_instructions,   revision: 04737b65e90a6794ec227012e4a255a7def6344b}
+  dolly:    {name: databricks/databricks-dolly-15k,      revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a}
+
+split_seed: 42
+seeds: [0, 1, 2]
+near_duplicate_ratio: 90      # rapidfuzz similarity (0-100) treated as a duplicate
+dolly: {threshold: 5000, fpr: 5000, passage: 2000}
+target_fpr: 0.01
+bootstrap_samples: 1000
+
+classical: [lr, svm, rf]
+
+distilbert:
+  model: distilbert-base-uncased
+  epochs: 4
+  batch_size: 32
+  learning_rate: 3.0e-5
+  max_length: 512
+
+protectai:
+  model: protectai/deberta-v3-base-prompt-injection-v2
+
+attacks:
+  benign_obfuscated: 1000     # Dolly FPR prompts that are also attacked
+  paraphrase_model: Qwen/Qwen2.5-7B-Instruct
+
+adversarial:
+  fraction: 0.5               # share of training rows that get an attacked copy
+  held_out_family: wrapping
+
+normaliser:
+  fold_confusables: false     # not in the proposal; NFKC alone does not undo Cyrillic homoglyphs
+
+intent_check: {per_family: 50, reviewers: 5}
